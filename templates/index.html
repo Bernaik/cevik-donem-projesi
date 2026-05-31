@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>LLM Hikaye Oluşturucu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>LLM Hikaye Video Oluşturucu</h1>
+
+        <div class="card">
+            <form method="POST">
+                <input type="text" name="topic" placeholder="Hikaye konusu gir..." required>
+                <button type="submit">Oluştur</button>
+            </form>
+        </div>
+
+        {% if prompt %}
+        <div class="card">
+            <h2>Oluşturulan Prompt</h2>
+            <p>{{ prompt }}</p>
+        </div>
+        {% endif %}
+
+        {% if story %}
+        <div class="card">
+            <h2>Oluşturulan Hikaye</h2>
+            <p>{{ story }}</p>
+        </div>
+        {% endif %}
+
+        {% if audio %}
+        <div class="card">
+            <h2>Seslendirme</h2>
+            <audio controls>
+                <source src="{{ audio }}" type="audio/mpeg">
+            </audio>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h2>Oluşturulan Görseller</h2>
+            <img src="{{ url_for('static', filename='images/scene1.jpg') }}">
+            <img src="{{ url_for('static', filename='images/scene2.jpg') }}">
+            <img src="{{ url_for('static', filename='images/scene3.jpg') }}">
+        </div>
+
+        {% if video %}
+        <div class="card">
+            <h2>Oluşturulan Video</h2>
+            <video controls>
+                <source src="{{ video }}" type="video/mp4">
+            </video>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
